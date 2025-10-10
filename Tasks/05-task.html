@@ -61,6 +61,11 @@
             padding-left: 4px;
             width: 68%;
         }
+
+        .deleteBtn {
+            position: absolute;
+            left: 420px;
+        }
     </style>
 </head>
 
@@ -98,8 +103,16 @@
             let p = document.createElement("p");
             p.innerText = text;
 
+            let button = document.createElement("button");
+            button.classList.add("deleteBtn");
+            button.textContent = "Удалить";
+            button.addEventListener("click", function () {
+                div.remove();
+            });
+
             div.append(input);
             div.append(p);
+            div.append(button)
 
             return div;
         }
@@ -107,7 +120,7 @@
         function changeTaskState() {
             if (this.checked) {
                 this.parentElement.classList.add("completed");
-            } else { 
+            } else {
                 this.parentElement.classList.remove("completed");
             }
         }
@@ -119,7 +132,7 @@
                 let newTask = createTask(taskNameInput.value);
                 taskList.append(newTask);
                 taskNameInput.value = "";
-            } else { 
+            } else {
                 alert("введите имя задачи");
             }
         }
